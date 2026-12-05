@@ -688,11 +688,6 @@ footer {
         <div id="classMetricsContainer">
           <!-- Dynamically populated by switchModel -->
         </div>
-
-        <div class="code-box" style="margin-top: 20px;">
-          <span>Evaluate anytime via CLI:</span>
-          <code id="cliSnippet">python infer.py sample.wav --runs runs_iemocap/wavlm_impro</code>
-        </div>
       </div>
     </div>
   </section>
@@ -1232,7 +1227,7 @@ function switchModel(key) {
       <div class="p-track"><div class="p-fill" style="width: ${c.rec}%; background: ${c.color};"></div></div>
     </div>
   `).join('');
-  $('cliSnippet').textContent = m.cli;
+  if ($('cliSnippet')) $('cliSnippet').textContent = m.cli;
 
   // 5-Fold LOSO Cards
   $('foldCardsContainer').innerHTML = Object.entries(m.folds).map(([s, f]) => `

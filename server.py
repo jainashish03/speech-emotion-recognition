@@ -107,9 +107,12 @@ class SERHandler(SimpleHTTPRequestHandler):
 def find_free_port(start_port=8000, max_attempts=20):
     import socket
     for port in range(start_port, start_port + max_attempts):
-        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-            if s.connect_ex(("127.0.0.1", port)) != 0:
+        try:
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+                s.bind(("127.0.0.1", port))
                 return port
+        except OSError:
+            continue
     return start_port
 
 
